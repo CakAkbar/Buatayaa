@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Aya ❤️ | Tahun Baru 2027</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1a;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            color: white;
+        }
+
+        /* ===== CANVAS KEMBANG API ===== */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* ===== HALAMAN ===== */
+        .page {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            padding: 2rem;
+        }
+
+        .page.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.5) translateZ(100px);
+            filter: blur(10px);
+        }
+
+        /* ===== HALAMAN 1: TIMER ===== */
+        #page-timer {
+            background: radial-gradient(ellipse at center, #1a1a3e 0%, #0a0a1a 70%);
+        }
+
+        .timer-container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .for-aya {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 5vw, 3.2rem);
+            color: #ff9ec7;
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.8);
+            margin-bottom: 0.5rem;
+            animation: heartGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes heartGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(255, 107, 157, 0.6); }
+            50% { text-shadow: 0 0 40px rgba(255, 107, 157, 1), 0 0 60px rgba(255, 217, 61, 0.5); }
+        }
+
+        .year-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d, #ff6b9d, #a855f7);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: clamp(0.85rem, 2.2vw, 1.2rem);
+            color: rgba(255, 255, 255, 0.75);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .romantic-line {
+            font-style: italic;
+            color: #ff9ec7;
+            font-size: clamp(0.85rem, 2vw, 1.1rem);
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+        }
+
+        .countdown {
+            display: flex;
+            gap: clamp(0.5rem, 2vw, 1.5rem);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 107, 157, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 107, 157, 0.25);
+            border-radius: 16px;
+            padding: clamp(0.8rem, 2vw, 1.5rem) clamp(0.8rem, 2vw, 1.8rem);
+            min-width: clamp(70px, 12vw, 120px);
+            box-shadow: 0 8px 32px rgba(255, 107, 157, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 40px rgba(255, 107, 157, 0.4);
+        }
+
+        .countdown-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.6);
+        }
+
+        .countdown-label {
+            font-size: clamp(0.6rem, 1.2vw, 0.8rem);
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-top: 0.4rem;
+        }
+
+        .love-message {
+            margin-top: 2rem;
+            padding: 1.5rem 2rem;
+            background: rgba(255, 107, 157, 0.06);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 20px;
+            max-width: 600px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .love-message p {
+            font-size: clamp(0.8rem, 1.8vw, 1rem);
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            font-style: italic;
+        }
+
+        /* ===== TOMBOL NEXT ===== */
+        .btn-next, .btn-prev {
+            margin-top: 2rem;
+            padding: 1rem 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 107, 157, 0.6), 0 0 60px rgba(255, 217, 61, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            letter-spacing: 0.1em;
+            z-index: 10;
+        }
+
+        .btn-next:hover, .btn-prev:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(255, 107, 157, 0.9), 0 0 100px rgba(255, 217, 61, 0.4);
+        }
+
+        .btn-next:active, .btn-prev:active {
+            transform: scale(0.98);
+        }
+
+        .btn-next::before, .btn-prev::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-next:hover::before, .btn-prev:hover::before {
+            left: 100%;
+        }
+
+        /* ===== HALAMAN 2: GALERI FOTO ===== */
+        #page-gallery {
+            background: radial-gradient(ellipse at center, #1a1a3e 0%, #0a0a1a 70%);
+            overflow-y: auto;
+            justify-content: flex-start;
+            padding-top: 5vh;
+        }
+
+        .gallery-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d, #a855f7, #ff6b9d);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            text-align: center;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+        }
+
+        .gallery-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+            font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-quote {
+            text-align: center;
+            color: #ff9ec7;
+            font-style: italic;
+            font-size: clamp(0.8rem, 1.6vw, 1rem);
+            margin-bottom: 2rem;
+            letter-spacing: 0.03em;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(0.8rem, 2vw, 1.5rem);
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding-bottom: 3rem;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s ease;
+            border: 2px solid rgba(255, 107, 157, 0.2);
+            opacity: 0;
+            animation: cardAppear 0.6s ease forwards;
+        }
+
+        .photo-card:nth-child(1) { animation-delay: 0.1s; }
+        .photo-card:nth-child(2) { animation-delay: 0.2s; }
+        .photo-card:nth-child(3) { animation-delay: 0.3s; }
+        .photo-card:nth-child(4) { animation-delay: 0.4s; }
+        .photo-card:nth-child(5) { animation-delay: 0.5s; }
+        .photo-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 16px 48px rgba(255, 107, 157, 0.5);
+            border-color: rgba(255, 107, 157, 0.7);
+            z-index: 5;
+        }
+
+        .photo-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover img { transform: scale(1.1); }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1.5rem 1rem 1rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-card:hover .photo-overlay { opacity: 1; }
+
+        .photo-overlay span {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.3rem;
+            color: #ffd93d;
+            letter-spacing: 0.05em;
+            text-shadow: 0 0 10px rgba(255, 217, 61, 0.6);
+        }
+
+        /* ===== TOMBOL NAVIGASI ===== */
+        .btn-back {
+            position: fixed;
+            top: 1.5rem; left: 1.5rem;
+            z-index: 20;
+            padding: 0.6rem 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #fff;
+            background: rgba(255, 107, 157, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 157, 0.4);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.1em;
+        }
+
+        .btn-back:hover {
+            background: rgba(255, 107, 157, 0.4);
+            border-color: rgba(255, 107, 157, 0.8);
+            transform: scale(1.05);
+        }
+
+        .btn-back.hidden { opacity: 0; pointer-events: none; }
+
+        /* ===== HALAMAN 3: VIDEO / LAGU ===== */
+        #page-song {
+            background: radial-gradient(ellipse at center, #2a1a3e 0%, #0a0a1a 70%);
+        }
+
+        .song-container {
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .song-icon {
+            font-size: clamp(4rem, 12vw, 8rem);
+            margin-bottom: 1.5rem;
+            animation: musicBounce 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes musicBounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .song-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d, #a855f7);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 0.5rem;
+        }
+
+        .song-artist {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            letter-spacing: 0.2em;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .song-lyrics {
+            background: rgba(255, 107, 157, 0.06);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .song-lyrics p {
+            font-size: clamp(0.9rem, 1.9vw, 1.1rem);
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.9);
+            font-style: italic;
+        }
+
+        .song-lyrics p.highlight {
+            color: #ffd93d;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255, 217, 61, 0.6);
+        }
+
+        /* ===== HALAMAN 4: PESAN SPESIAL ===== */
+        #page-message {
+            background: radial-gradient(ellipse at center, #3e1a2e 0%, #0a0a1a 70%);
+        }
+
+        .message-container {
+            text-align: center;
+            max-width: 700px;
+            padding: 2rem;
+        }
+
+        .message-heart {
+            font-size: clamp(4rem, 12vw, 7rem);
+            margin-bottom: 1rem;
+            animation: heartBeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+        }
+
+        .message-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d, #a855f7);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .message-body {
+            font-size: clamp(0.9rem, 2vw, 1.15rem);
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.92);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .message-body p {
+            margin-bottom: 1rem;
+        }
+
+        .message-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            color: #ff9ec7;
+            margin-top: 1.5rem;
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.6);
+        }
+
+        /* ===== TOMBOL KONTROL MUSIK ===== */
+        .music-control {
+            position: fixed;
+            top: 1.5rem; right: 1.5rem;
+            z-index: 50;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 107, 157, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 107, 157, 0.5);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            color: #fff;
+        }
+
+        .music-control:hover {
+            background: rgba(255, 107, 157, 0.4);
+            transform: scale(1.1);
+        }
+
+        .music-control.muted {
+            opacity: 0.5;
+        }
+
+        .music-control .playing-indicator {
+            position: absolute;
+            top: -5px; right: -5px;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: #6bcb77;
+            box-shadow: 0 0 10px #6bcb77;
+            animation: pulseIndicator 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseIndicator {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+
+        /* ===== OVERLAY AUTOPLAY PROMPT ===== */
+        .autoplay-prompt {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(10, 10, 26, 0.95);
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            transition: opacity 0.5s ease;
+        }
+
+        .autoplay-prompt.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .autoplay-prompt h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .autoplay-prompt p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            margin-bottom: 2rem;
+            max-width: 400px;
+        }
+
+        .btn-start {
+            padding: 1.2rem 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b9d, #ffd93d);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(255, 107, 157, 0.7);
+            transition: transform 0.3s ease;
+            letter-spacing: 0.1em;
+        }
+
+        .btn-start:hover { transform: scale(1.05); }
+
+        /* ===== EFEK WARP ===== */
+        .warp-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.85) 100%);
+            z-index: 15;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .warp-overlay.active { opacity: 1; }
+
+        .warp-lines {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 14;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .warp-lines.active { opacity: 1; }
+
+        .warp-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            height: 2px;
+            animation: warpLine 0.6s ease-in forwards;
+        }
+
+        @keyframes warpLine {
+            from { transform: scaleX(0); opacity: 1; }
+            to { transform: scaleX(1); opacity: 0; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .photo-grid { grid-template-columns: repeat(2, 1fr); }
+            .love-message { padding: 1rem 1.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .photo-grid { grid-template-columns: 1fr; max-width: 400px; }
+            .countdown { gap: 0.5rem; }
+            .countdown-item { padding: 0.6rem 0.8rem; min-width: 60px; }
+        }
+
+        #page-gallery::-webkit-scrollbar { width: 8px; }
+        #page-gallery::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+        #page-gallery::-webkit-scrollbar-thumb {
+            background: rgba(255, 107, 157, 0.6);
+            border-radius: 4px;
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti {
+            position: fixed;
+            width: 10px; height: 10px;
+            z-index: 1;
+            pointer-events: none;
+            animation: confettiFall linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== FOTO EXPAND ===== */
+        .photo-card.expanded {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            width: 80vmin; height: 80vmin;
+            z-index: 100;
+            border-radius: 20px;
+            box-shadow: 0 0 100px rgba(255, 107, 157, 0.9);
+            animation: expandPhoto 0.4s ease forwards;
+            cursor: zoom-out;
+        }
+
+        @keyframes expandPhoto {
+            from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .photo-card.expanded ~ .photo-card {
+            opacity: 0.3;
+            filter: blur(5px);
+        }
+
+        /* ===== FLOATING HEARTS ===== */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatHeart linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+
+        /* ===== PROGRESS DOTS ===== */
+        .progress-dots {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.6rem;
+            z-index: 30;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .progress-dot.active {
+            background: #ff6b9d;
+            box-shadow: 0 0 15px #ff6b9d;
+            transform: scale(1.3);
+        }
+
+        .progress-dot:hover {
+            background: rgba(255, 107, 157, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas Kembang Api -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Overlay Warp -->
+    <div class="warp-overlay" id="warpOverlay"></div>
+    <div class="warp-lines" id="warpLines"></div>
+
+    <!-- Kontrol Musik -->
+    <button class="music-control" id="musicControl" title="Kontrol Musik">
+        <span id="musicIcon">🔊</span>
+        <span class="playing-indicator" id="playingIndicator"></span>
+    </button>
+
+    <!-- Prompt Autoplay -->
+    <div class="autoplay-prompt" id="autoplayPrompt">
+        <h2>Untuk Aya 💖</h2>
+        <p>Tekan tombol di bawah untuk memulai petualangan cinta ini</p>
+        <button class="btn-start" id="btnStart">Mulai ✨</button>
+    </div>
+
+    <!-- Progress Dots -->
+    <div class="progress-dots" id="progressDots">
+        <div class="progress-dot active" data-page="0"></div>
+        <div class="progress-dot" data-page="1"></div>
+        <div class="progress-dot" data-page="2"></div>
+        <div class="progress-dot" data-page="3"></div>
+    </div>
+
+    <!-- ===== HALAMAN 1: TIMER ===== -->
+    <div class="page" id="page-timer">
+        <div class="timer-container">
+            <div class="for-aya">Untuk Aya Tercinta 💖</div>
+            <h1 class="year-title">2027</h1>
+            <p class="subtitle">Menuju Tahun Baru</p>
+            <p class="romantic-line">"Setiap detik yang tersisa, aku hitung untukmu, Aya."</p>
+
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Hari</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Jam</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Menit</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Detik</div>
+                </div>
+            </div>
+
+            <div class="love-message">
+                <p>Semoga 2027 menjadi tahun di mana setiap doamu terjawab, setiap mimpimu tercapai, dan setiap langkahmu selalu ditemani kebahagiaan. Terima kasih sudah menjadi bagian terindah dari tahun-tahunku.</p>
+            </div>
+
+            <button class="btn-next" id="btnNext1">Lanjut ✨</button>
+        </div>
+    </div>
+
+    <!-- ===== HALAMAN 2: GALERI FOTO ===== -->
+    <div class="page hidden" id="page-gallery">
+        <button class="btn-back" id="btnBack2">← Kembali</button>
+        <h2 class="gallery-title">Kenangan Kita, Aya</h2>
+        <p class="gallery-subtitle">Warp Photo 2027</p>
+        <p class="gallery-quote">"Enam potret, sejuta kenangan, satu nama: Aya."</p>
+        <div class="photo-grid" id="photoGrid"></div>
+        <button class="btn-next" id="btnNext2">Lanjut ke Lagu 🎵</button>
+    </div>
+
+    <!-- ===== HALAMAN 3: LAGU ===== -->
+    <div class="page hidden" id="page-song">
+        <button class="btn-back" id="btnBack3">← Kembali</button>
+        <div class="song-container">
+            <div class="song-icon">🎄</div>
+            <h2 class="song-title">Merry Christmas I Love You</h2>
+            <p class="song-artist">🎵 Lagu Untukmu, Aya 🎵</p>
+            <div class="song-lyrics">
+                <p class="highlight">"Merry Christmas, I love you"</p>
+                <p>Di malam yang dingin ini,<br>
+                bintang-bintang bersinar terang,<br>
+                membawa pesan cinta yang tulus<br>
+                untukmu, Aya tercinta.</p>
+                <p class="highlight">"Every day, I'm thinking of you"</p>
+                <p>Setiap hari, setiap malam,<br>
+                namamu selalu di doaku.<br>
+                Selamat Natal, cintaku,<br>
+                dan Selamat Tahun Baru 2027.</p>
+            </div>
+            <button class="btn-next" id="btnNext3">Lanjut ke Pesan 💌</button>
+        </div>
+    </div>
+
+    <!-- ===== HALAMAN 4: PESAN SPESIAL ===== -->
+    <div class="page hidden" id="page-message">
+        <button class="btn-back" id="btnBack4">← Kembali</button>
+        <div class="message-container">
+            <div class="message-heart">💖</div>
+            <h2 class="message-title">Aya...</h2>
+            <div class="message-body">
+                <p>Terima kasih sudah menjadi alasan senyumku setiap hari,</p>
+                <p>menjadi tempat pulang paling nyaman,</p>
+                <p>dan menjadi bagian terbaik dari hidupku.</p>
+                <br>
+                <p>Selamat Tahun Baru 2027, cintaku.</p>
+                <p>Semoga kita selalu bersama,</p>
+                <p>di tahun ini dan tahun-tahun berikutnya.</p>
+            </div>
+            <div class="message-signature">— Dengan cinta, untukmu 💖</div>
+            <button class="btn-prev" id="btnRestart">🔁 Mulai Lagi</button>
+        </div>
+    </div>
+
+    <!-- Audio: Ganti src dengan URL lagu "Merry Christmas I Love You" -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung audio.
+    </audio>
+
+    <script>
+        // ============================================
+        // 1. MUSIK BACKGROUND
+        // ============================================
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        const musicIcon = document.getElementById('musicIcon');
+        const playingIndicator = document.getElementById('playingIndicator');
+        const autoplayPrompt = document.getElementById('autoplayPrompt');
+        const btnStart = document.getElementById('btnStart');
+
+        let musicPlaying = false;
+
+        function updateMusicUI() {
+            if (musicPlaying) {
+                musicIcon.textContent = '🔊';
+                musicControl.classList.remove('muted');
+                playingIndicator.style.display = 'block';
+            } else {
+                musicIcon.textContent = '🔇';
+                musicControl.classList.add('muted');
+                playingIndicator.style.display = 'none';
+            }
+        }
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                musicPlaying = true;
+                updateMusicUI();
+            }).catch(err => {
+                console.log('Autoplay diblokir, tunggu interaksi user:', err);
+                musicPlaying = false;
+                updateMusicUI();
+            });
+        }
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                bgMusic.pause();
+                musicPlaying = false;
+            } else {
+                bgMusic.play();
+                musicPlaying = true;
+            }
+            updateMusicUI();
+        }
+
+        musicControl.addEventListener('click', toggleMusic);
+
+        // Mulai saat tombol Start diklik
+        btnStart.addEventListener('click', () => {
+            autoplayPrompt.classList.add('hidden');
+            playMusic();
+            // Trigger kembang api meriah
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                    rockets.push(new Rocket(Math.random() * canvas.width, canvas.height * 0.3, color));
+                }, i * 150);
+            }
+        });
+
+        // Coba autoplay langsung (beberapa browser mengizinkan)
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                bgMusic.volume = 0.5;
+                bgMusic.play().then(() => {
+                    musicPlaying = true;
+                    updateMusicUI();
+                    autoplayPrompt.classList.add('hidden');
+                }).catch(() => {
+                    // Autoplay diblokir — tampilkan prompt
+                    musicPlaying = false;
+                    updateMusicUI();
+                });
+            }, 500);
+        });
+
+        // ============================================
+        // 2. TIMER COUNTDOWN
+        // ============================================
+        function updateCountdown() {
+            const target = new Date('2027-01-01T00:00:00').getTime();
+            const now = new Date().getTime();
+            const diff = target - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ============================================
+        // 3. KEMBANG API
+        // ============================================
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let rockets = [];
+        let fireworksActive = true;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor(x, y, color, velocity, size, life) {
+                this.x = x; this.y = y; this.color = color;
+                this.vx = velocity.x; this.vy = velocity.y;
+                this.size = size; this.life = life; this.maxLife = life;
+                this.gravity = 0.05; this.friction = 0.98; this.alpha = 1;
+            }
+            update() {
+                this.vx *= this.friction; this.vy *= this.friction;
+                this.vy += this.gravity;
+                this.x += this.vx; this.y += this.vy;
+                this.life--; this.alpha = this.life / this.maxLife;
+                this.size *= 0.99;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Rocket {
+            constructor(x, targetY, color) {
+                this.x = x; this.y = canvas.height;
+                this.targetY = targetY; this.color = color;
+                this.vy = -8 - Math.random() * 4;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.size = 3; this.trail = []; this.exploded = false;
+            }
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > 8) this.trail.shift();
+                this.x += this.vx; this.y += this.vy; this.vy += 0.15;
+                if (this.y <= this.targetY || this.vy >= 0) {
+                    this.exploded = true; this.explode();
+                }
+            }
+            explode() {
+                const particleCount = 60 + Math.random() * 40;
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = (Math.PI * 2 * i) / particleCount + Math.random() * 0.5;
+                    const speed = 2 + Math.random() * 6;
+                    particles.push(new Particle(
+                        this.x, this.y, this.color,
+                        { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed },
+                        2 + Math.random() * 3, 50 + Math.random() * 40
+                    ));
+                }
+                for (let i = 0; i < 15; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = 1 + Math.random() * 3;
+                    particles.push(new Particle(
+                        this.x, this.y, '#ffffff',
+                        { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed },
+                        1 + Math.random() * 2, 30 + Math.random() * 30
+                    ));
+                }
+            }
+            draw() {
+                for (let i = 0; i < this.trail.length; i++) {
+                    const t = this.trail[i];
+                    ctx.save();
+                    ctx.globalAlpha = (i / this.trail.length) * 0.6;
+                    ctx.beginPath();
+                    ctx.arc(t.x, t.y, this.size * (i / this.trail.length), 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        const fireworkColors = [
+            '#ff6b9d', '#ffd93d', '#ff6b6b', '#a855f7',
+            '#ff6bff', '#ff9f43', '#00d2d3', '#feca57',
+            '#ff4757', '#c084fc', '#fd79a8', '#55efc4'
+        ];
+
+        let rocketTimer = 0;
+
+        function spawnRocket() {
+            const x = Math.random() * canvas.width;
+            const targetY = canvas.height * (0.1 + Math.random() * 0.3);
+            const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            rockets.push(new Rocket(x, targetY, color));
+        }
+
+        function animateFireworks() {
+            ctx.fillStyle = 'rgba(10, 10, 26, 0.15)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            rockets = rockets.filter(rocket => !rocket.exploded);
+            rockets.forEach(rocket => { rocket.update(); rocket.draw(); });
+
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => { p.update(); p.draw(); });
+
+            if (fireworksActive) {
+                rocketTimer++;
+                if (rocketTimer > 30 + Math.random() * 30) {
+                    spawnRocket();
+                    rocketTimer = 0;
+                }
+            }
+            requestAnimationFrame(animateFireworks);
+        }
+
+        animateFireworks();
+
+        // ============================================
+        // 4. GALERI FOTO — MUDAH DIUBAH!
+        // ============================================
+        // ⭐️⭐️⭐️ CARA GANTI FOTO ⭐️⭐️⭐️
+        // Cukup ganti URL di dalam kurung, atau taruh file foto di folder yang sama
+        // Contoh: url: 'foto-aya-1.jpg'  ATAU  url: 'https://link-foto.com/aya.jpg'
+        // Maksimal 6 foto. Bisa kurang atau lebih.
+        const photos = [
+            { url: 'https://picsum.photos/id/1018/600/600', caption: 'Awal Cerita Kita' },
+            { url: 'https://picsum.photos/id/1015/600/600', caption: 'Senyum Terindahmu' },
+            { url: 'https://picsum.photos/id/1019/600/600', caption: 'Petualangan Kita' },
+            { url: 'https://picsum.photos/id/1016/600/600', caption: 'Momen Bahagia' },
+            { url: 'https://picsum.photos/id/1020/600/600', caption: 'Kenangan Manis' },
+            { url: 'https://picsum.photos/id/1024/600/600', caption: 'Untuk Selamanya' }
+        ];
+        // ⭐️⭐️⭐️ SELESAI — TIDAK ADA YANG PERLU DIUBAH LAGI ⭐️⭐️⭐️
+
+        const photoGrid = document.getElementById('photoGrid');
+
+        photos.forEach((photo, index) => {
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+            card.innerHTML = `
+                <img src="${photo.url}" alt="${photo.caption}" loading="lazy" onerror="this.src='https://picsum.photos/600/600?random=${index}'">
+                <div class="photo-overlay">
+                    <span>${photo.caption}</span>
+                </div>
+            `;
+
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (card.classList.contains('expanded')) {
+                    card.classList.remove('expanded');
+                } else {
+                    document.querySelectorAll('.photo-card.expanded').forEach(c => c.classList.remove('expanded'));
+                    card.classList.add('expanded');
+                }
+            });
+
+            photoGrid.appendChild(card);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.photo-card')) {
+                document.querySelectorAll('.photo-card.expanded').forEach(c => c.classList.remove('expanded'));
+            }
+        });
+
+        // ============================================
+        // 5. NAVIGASI 4 HALAMAN DENGAN WARP
+        // ============================================
+        const pages = [
+            document.getElementById('page-timer'),
+            document.getElementById('page-gallery'),
+            document.getElementById('page-song'),
+            document.getElementById('page-message')
+        ];
+
+        const progressDots = document.querySelectorAll('.progress-dot');
+        const btnBacks = [null, document.getElementById('btnBack2'), document.getElementById('btnBack3'), document.getElementById('btnBack4')];
+        const warpOverlay = document.getElementById('warpOverlay');
+        const warpLines = document.getElementById('warpLines');
+
+        let currentPageIndex = 0;
+        let isTransitioning = false;
+
+        function createWarpLines() {
+            warpLines.innerHTML = '';
+            const lineCount = 30;
+            const colors = ['#ff6b9d', '#ffd93d', '#a855f7', '#ff6b6b', '#fff', '#ff9ec7'];
+            for (let i = 0; i < lineCount; i++) {
+                const line = document.createElement('div');
+                line.className = 'warp-line';
+                const y = Math.random() * 100;
+                const width = 50 + Math.random() * 150;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 0.3;
+                const duration = 0.4 + Math.random() * 0.4;
+                line.style.top = y + '%';
+                line.style.left = left + '%';
+                line.style.width = width + 'px';
+                line.style.animationDelay = delay + 's';
+                line.style.animationDuration = duration + 's';
+                line.style.transform = 'scaleX(0)';
+                line.style.transformOrigin = left < 50 ? 'left center' : 'right center';
+                line.style.background = `linear-gradient(90deg, transparent, ${colors[Math.floor(Math.random() * colors.length)]}, transparent)`;
+                warpLines.appendChild(line);
+            }
+        }
+
+        function goToPage(targetIndex, callback) {
+            if (isTransitioning || targetIndex === currentPageIndex) return;
+            if (targetIndex < 0 || targetIndex >= pages.length) return;
+            isTransitioning = true;
+
+            warpOverlay.classList.add('active');
+            warpLines.classList.add('active');
+            createWarpLines();
+
+            const currentPage = pages[currentPageIndex];
+            const nextPage = pages[targetIndex];
+
+            currentPage.style.transition = 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.5s ease, filter 0.5s ease';
+            currentPage.style.transform = 'scale(1.8) translateZ(200px)';
+            currentPage.style.opacity = '0';
+            currentPage.style.filter = 'blur(15px)';
+
+            setTimeout(() => {
+                currentPage.classList.add('hidden');
+                currentPage.style.transform = '';
+                currentPage.style.opacity = '';
+                currentPage.style.filter = '';
+                currentPage.style.transition = '';
+
+                nextPage.classList.remove('hidden');
+                nextPage.style.transform = 'scale(0.6) translateZ(-100px)';
+                nextPage.style.opacity = '0';
+                nextPage.style.filter = 'blur(10px)';
+
+                void nextPage.offsetWidth;
+
+                nextPage.style.transition = 'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s ease, filter 0.6s ease';
+                nextPage.style.transform = 'scale(1) translateZ(0)';
+                nextPage.style.opacity = '1';
+                nextPage.style.filter = 'blur(0)';
+
+                // Update progress dots
+                progressDots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === targetIndex);
+                });
+
+                // Update tombol back
+                if (btnBacks[targetIndex]) {
+                    btnBacks[targetIndex].classList.remove('hidden');
+                }
+
+                currentPageIndex = targetIndex;
+
+                // Trigger kembang api meriah saat pindah halaman
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+                        rockets.push(new Rocket(Math.random() * canvas.width, canvas.height * 0.3, color));
+                    }, i * 100);
+                }
+
+                setTimeout(() => {
+                    warpOverlay.classList.remove('active');
+                    warpLines.classList.remove('active');
+                    isTransitioning = false;
+                    if (callback) callback();
+                }, 600);
+            }, 500);
+        }
+
+        // Tombol Next
+        document.getElementById('btnNext1').addEventListener('click', () => goToPage(1));
+        document.getElementById('btnNext2').addEventListener('click', () => goToPage(2));
+        document.getElementById('btnNext3').addEventListener('click', () => goToPage(3));
+
+        // Tombol Back
+        document.getElementById('btnBack2').addEventListener('click', () => goToPage(0));
+        document.getElementById('btnBack3').addEventListener('click', () => goToPage(1));
+        document.getElementById('btnBack4').addEventListener('click', () => goToPage(2));
+
+        // Tombol Restart (dari halaman 4 ke 1)
+        document.getElementById('btnRestart').addEventListener('click', () => goToPage(0));
+
+        // Progress dots click
+        progressDots.forEach((dot, i) => {
+            dot.addEventListener('click', () => goToPage(i));
+        });
+
+        // ============================================
+        // 6. CONFETTI
+        // ============================================
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#ffd93d', '#a855f7', '#ff6b6b', '#ff9ec7', '#ff9f43'];
+            for (let i = 0; i < 40; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.width = (5 + Math.random() * 10) + 'px';
+                confetti.style.height = (5 + Math.random() * 10) + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (3 + Math.random() * 5) + 's';
+                confetti.style.animationDelay = (Math.random() * 5) + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                document.body.appendChild(confetti);
+            }
+        }
+        createConfetti();
+
+        // ============================================
+        // 7. FLOATING HEARTS
+        // ============================================
+        function createHearts() {
+            const heartEmojis = ['💖', '💕', '💗', '💓', '❤️', '💝', '💘'];
+            setInterval(() => {
+                if (Math.random() > 0.5) return;
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+                heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 16000);
+            }, 2500);
+        }
+        createHearts();
+
+        // ============================================
+        // 8. KLIK UNTUK KEMBANG API
+        // ============================================
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button') || e.target.closest('.photo-card') ||
+                e.target.closest('.progress-dot') || e.target.closest('.music-control') ||
+                e.target.closest('.autoplay-prompt')) return;
+            const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+            rockets.push(new Rocket(e.clientX, e.clientY, color));
+        });
+
+        // ============================================
+        // 9. KEYBOARD SHORTCUT
+        // ============================================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                if (currentPageIndex < pages.length - 1) goToPage(currentPageIndex + 1);
+            }
+            if (e.key === 'ArrowLeft' || e.key === 'Escape') {
+                if (currentPageIndex > 0) goToPage(currentPageIndex - 1);
+            }
+            if (e.key === ' ') {
+                e.preventDefault();
+                toggleMusic();
+            }
+        });
+
+        // ============================================
+        // 10. PARALLAX MOUSE
+        // ============================================
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            const title = document.querySelector('.year-title');
+            if (title) title.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            const countdown = document.querySelector('.countdown');
+            if (countdown) countdown.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+        });
+
+        console.log('💖 Untuk Aya tercinta — Selamat Tahun Baru 2027! 💖');
+        console.log('📸 Ganti foto: cari baris "const photos = [" di code');
+        console.log('🎵 Ganti lagu: cari tag <audio> dan ganti URL di <source src="...">');
+    </script>
+</body>
+</html>
